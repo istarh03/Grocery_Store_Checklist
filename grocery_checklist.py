@@ -45,6 +45,19 @@ def view_list(grocery_list):
                 print(f"  [ ] {item_name}")
 
 
+def check_off_item(grocery_list):
+    """Ask the user for an item name and mark it as checked off."""
+    item_name = input("Enter the item to check off: ").strip().lower()
+
+    if item_name not in grocery_list:
+        print(f"{item_name} is not on the list.")
+    elif grocery_list[item_name]:
+        print(f"{item_name} is already checked off.")
+    else:
+        grocery_list[item_name] = True
+        print(f"Checked off {item_name}.")
+
+
 def main():
     """Run the menu loop until the user chooses to quit."""
     running = True
@@ -60,7 +73,9 @@ def main():
             add_item(grocery_list)
         elif choice == "2":
             view_list(grocery_list)
-        elif choice in ("3", "4"):
+        elif choice == "3":
+            check_off_item(grocery_list)
+        elif choice == "4":
             print("That feature is coming soon.")
         else:
             print("Please enter a number from 1 to 5.")
