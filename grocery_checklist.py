@@ -8,6 +8,7 @@ Starter Code/Resources: No starter code. Built using concepts from
 Date: December 9, 2026
 """
 
+
 def show_menu():
     """Print the list of choices the user can pick from."""
     print("\n--- Grocery Store Checklist ---")
@@ -16,6 +17,7 @@ def show_menu():
     print("3. Check off an item")
     print("4. Remove an item")
     print("5. Quit")
+
 
 def add_item(grocery_list):
     """Ask the user for an item name and add it as not yet checked off."""
@@ -29,6 +31,18 @@ def add_item(grocery_list):
         grocery_list[item_name] = False
         print(f"Added {item_name}.")
 
+
+def view_list(grocery_list):
+    """Print every item on the list with a checkmark if it is checked off."""
+    if not grocery_list:
+        print("Your list is empty.")
+    else:
+        print("\nYour grocery list:")
+        for item_name, is_checked in grocery_list.items():
+            if is_checked:
+                print(f"  [x] {item_name}")
+            else:
+                print(f"  [ ] {item_name}")
 
 
 def main():
@@ -44,7 +58,9 @@ def main():
             running = False
         elif choice == "1":
             add_item(grocery_list)
-        elif choice in ("1", "2", "3", "4"):
+        elif choice == "2":
+            view_list(grocery_list)
+        elif choice in ("3", "4"):
             print("That feature is coming soon.")
         else:
             print("Please enter a number from 1 to 5.")
