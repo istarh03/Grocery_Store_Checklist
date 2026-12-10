@@ -17,10 +17,24 @@ def show_menu():
     print("4. Remove an item")
     print("5. Quit")
 
+def add_item(grocery_list):
+    """Ask the user for an item name and add it as not yet checked off."""
+    item_name = input("Enter the item to add: ").strip().lower()
+
+    if item_name == "":
+        print("Item name cannot be empty.")
+    elif item_name in grocery_list:
+        print(f"{item_name} is already on the list.")
+    else:
+        grocery_list[item_name] = False
+        print(f"Added {item_name}.")
+
+
 
 def main():
     """Run the menu loop until the user chooses to quit."""
     running = True
+    grocery_list = {}
     while running:
         show_menu()
         choice = input("Choose an option (1-5): ")
@@ -28,6 +42,8 @@ def main():
         if choice == "5":
             print("Goodbye!")
             running = False
+        elif choice == "1":
+            add_item(grocery_list)
         elif choice in ("1", "2", "3", "4"):
             print("That feature is coming soon.")
         else:
