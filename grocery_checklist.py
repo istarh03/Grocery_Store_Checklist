@@ -58,6 +58,17 @@ def check_off_item(grocery_list):
         print(f"Checked off {item_name}.")
 
 
+def remove_item(grocery_list):
+    """Ask the user for an item name and remove it from the list."""
+    item_name = input("Enter the item to remove: ").strip().lower()
+
+    if item_name in grocery_list:
+        del grocery_list[item_name]
+        print(f"Removed {item_name}.")
+    else:
+        print(f"{item_name} is not on the list.")
+
+
 def main():
     """Run the menu loop until the user chooses to quit."""
     running = True
@@ -76,7 +87,7 @@ def main():
         elif choice == "3":
             check_off_item(grocery_list)
         elif choice == "4":
-            print("That feature is coming soon.")
+            remove_item(grocery_list)
         else:
             print("Please enter a number from 1 to 5.")
 
